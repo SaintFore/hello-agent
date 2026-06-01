@@ -1,5 +1,6 @@
 import os
-from openai import OpenAI
+from langfuse.openai import OpenAI
+from langfuse import observe, get_client
 from dotenv import load_dotenv
 from openai.types.chat import ChatCompletionMessageParam
 
@@ -45,6 +46,7 @@ class HelloAgentsLLM:
             timeout=timeout,
         )
 
+    @observe()
     def think(
         self,
         messages: list[ChatCompletionMessageParam],
@@ -61,6 +63,7 @@ class HelloAgentsLLM:
                 messages=messages,
                 temperature=temperature,
                 stream=True,
+                stream_options={"include_usage": True},
             )
 
             print("✅ 大语言模型响应成功:")
@@ -107,3 +110,5 @@ if __name__ == "__main__":
 
     except ValueError as e:
         print(e)
+    finally:
+        get_client().flush()
