@@ -5,6 +5,7 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "google-search-results>=2.4.2",
     "langfuse>=4.7.1",
     "openai>=2.33.0",
     "python-dotenv>=1.2.2",
