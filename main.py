@@ -1,5 +1,6 @@
 from samples.re_act import ReActAgent
 from samples.plan_solve import PlanAndSolveAgent
+from samples.reflection import ReflectionAgent
 from tools.tool_executor import ToolExecutor
 from core.hello_agent import HelloAgentsLLM
 from tools.search import search
@@ -21,6 +22,11 @@ def plan_and_solve(question: str, llm_client: HelloAgentsLLM):
     pas.run(question)
 
 
+def reflection_agent(question: str, llm_client: HelloAgentsLLM):
+    refa = ReflectionAgent(llm_client)
+    refa.run(question)
+
+
 if __name__ == "__main__":
     llm_client = HelloAgentsLLM()
 
@@ -38,5 +44,7 @@ if __name__ == "__main__":
         react(question, llm_client)
     elif types == 2:
         plan_and_solve(question, llm_client)
+    elif types == 3:
+        reflection_agent(question, llm_client)
     else:
         print("输入错误！")
